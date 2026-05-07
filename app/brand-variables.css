@@ -1,0 +1,50 @@
+/*
+ * BRAND THEME - Aisha Amplifier
+ *
+ * This file is the single place to change brand colors.
+ * All values here override the semantic defaults in globals.css.
+ *
+ * Primary (yellow):   #FFBF00  -> oklch(0.835 0.199 85.0)
+ * Dark background:    #1D0231  -> oklch(0.09 0.062 300)
+ * Brand AI (blue-purple): #7C86FF -> oklch(0.62 0.168 270)
+ */
+
+:root {
+  /* Primary brand color: golden amber #FFBF00 */
+  --primary: oklch(0.835 0.199 85);
+  --primary-foreground: oklch(0.09 0.062 300);
+
+  /* Main background: #f6f5f4 */
+  --background: oklch(0.971 0.002 51);
+
+  /* Sidebar background: #F6F5F4 */
+  --sidebar: #f6f5f4;
+
+  /* Sidebar active item uses primary */
+  --sidebar-primary: oklch(0.835 0.199 85);
+  --sidebar-primary-foreground: oklch(0.09 0.062 300);
+
+  /* AI feature accent: periwinkle #7C86FF */
+  --brand-ai: oklch(0.62 0.168 270);
+}
+
+.dark {
+  /* Primary: same yellow in dark mode */
+  --primary: oklch(0.835 0.199 85);
+  --primary-foreground: oklch(0.09 0.062 300);
+
+  /* Main background: #0b0f2a */
+  --background: oklch(0.183 0.055 274);
+  --background-start: oklch(0.183 0.055 274);
+  --background-end: oklch(0.183 0.055 274);
+
+  /* Muted surfaces: slightly lighter purple */
+  --muted: oklch(0.12 0.055 300);
+
+  /* Sidebar active item: yellow */
+  --sidebar-primary: oklch(0.835 0.199 85);
+  --sidebar-primary-foreground: oklch(0.09 0.062 300);
+
+  /* AI feature accent */
+  --brand-ai: oklch(0.62 0.168 270);
+}

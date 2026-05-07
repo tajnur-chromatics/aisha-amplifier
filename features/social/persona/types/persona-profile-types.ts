@@ -1,0 +1,151 @@
+export interface PaginationMetadata {
+  currentPage: number;
+  totalPages: number;
+  pageSize: number;
+  totalCount: number;
+  hasPrevious: boolean;
+  hasNext: boolean;
+}
+
+export interface ApiResponse {
+  id: number;
+  data: unknown | null;
+  isSuccess: boolean;
+  message: string;
+}
+
+export interface UserAiPersonaProfile {
+  userAiPersonaProfileId: number;
+  tone: string;
+  emotionIntensity: string;
+  voiceStyle: string;
+  sentiment: string;
+  persona: string;
+  pov: string;
+  emojiFrequency: string;
+  emojiTypes: string;
+  sentenceLength: string;
+  paragraphStyle: string;
+  lineBreakFrequency: string;
+  rhetoricalQuestions: string;
+  repetitionUsage: string;
+  signaturePhrases: string;
+  commonHookTypes: string;
+  hookTone: string;
+  hookEmojiUsage: string;
+  topics: string;
+  keywords: string;
+  ratioPersonalStory: number;
+  ratioTeaching: number;
+  ratioOpinion: number;
+  ratioCTA: number;
+  contentFormatPreference: string;
+  ctaType: string;
+  ctaPlacement: string;
+  ctaTone: string;
+  capitalization: string;
+  punctuationPatterns: string;
+  spacingStyle: string;
+  hashtagUsage: string;
+  emojiPlacement: string;
+  slangUsage: string;
+  analogyUsage: string;
+  humorStyle: string;
+  gratitudeUsage: string;
+  transitionPhrases: string;
+  brandTypes: string;
+  brandAttitude: string;
+  brandPromotionStyle: string;
+  brandPositioning: string;
+  brandFrequency: string;
+  identityType: string;
+  coreMessages: string;
+  narrativeArchetype: string;
+  productTypes: string;
+  promoFrequency: string;
+  promoStyle: string;
+  commonPromoElements: string;
+  referenceTypes: string;
+  referenceFrequency: string;
+  referenceStyle: string;
+  taggingHabit: string;
+  praiseStyle: string;
+  collaborationFrequency: string;
+  preferredLength: string;
+  wordCountRange: string;
+  socialTokenReferance: string | null;
+  platform: string;
+  userPageTokenId: number | null;
+  userTikTokTokenId: number | null;
+}
+
+export interface UserAiPersonaProfileListParams {
+  pageNumber: number;
+  pageSize: number;
+  userPageTokenId: number;
+}
+
+export interface UpdateUserAiPersonaProfileRequest {
+  userAiPersonaProfileId: number;
+  tone: string;
+  emotionIntensity: string;
+  voiceStyle: string;
+  sentiment: string;
+  persona: string;
+  pov: string;
+  emojiFrequency: string;
+  emojiTypes: string;
+  sentenceLength: string;
+  paragraphStyle: string;
+  lineBreakFrequency: string;
+  rhetoricalQuestions: string;
+  repetitionUsage: string;
+  signaturePhrases: string;
+  commonHookTypes: string;
+  hookTone: string;
+  hookEmojiUsage: string;
+  topics: string;
+  keywords: string;
+  ratioPersonalStory: number;
+  ratioTeaching: number;
+  ratioOpinion: number;
+  ratioCTA: number;
+  contentFormatPreference: string;
+  ctaType: string;
+  ctaPlacement: string;
+  ctaTone: string;
+  capitalization: string;
+  punctuationPatterns: string;
+  spacingStyle: string;
+  hashtagUsage: string;
+  emojiPlacement: string;
+  slangUsage: string;
+  analogyUsage: string;
+  humorStyle: string;
+  gratitudeUsage: string;
+  transitionPhrases: string;
+  brandTypes: string;
+  brandAttitude: string;
+  brandPromotionStyle: string;
+  brandPositioning: string;
+  brandFrequency: string;
+  identityType: string;
+  coreMessages: string;
+  narrativeArchetype: string;
+  productTypes: string;
+  promoFrequency: string;
+  promoStyle: string;
+  commonPromoElements: string;
+  referenceTypes: string;
+  referenceFrequency: string;
+  referenceStyle: string;
+  taggingHabit: string;
+  praiseStyle: string;
+  collaborationFrequency: string;
+  preferredLength: string;
+  wordCountRange: string;
+  socialTokenReferance: string | null;
+  platform: string;
+  userPageTokenId: number | null;
+  userTikTokTokenId: number | null;
+}

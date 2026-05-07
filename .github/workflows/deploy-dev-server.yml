@@ -1,0 +1,200 @@
+# 🚀 Build, Push & Deploy App to Dev
+
+name: Build, Push & Deploy App to Dev
+
+on:
+  push:
+    branches: [ "develop"]
+  workflow_dispatch:
+
+env:
+  REGISTRY_HOST: ${{ secrets.REGISTRY_URL }}
+  DEPLOY_PATH: /opt
+  HOST_PORT: 9093
+
+jobs:
+  # ============================================================
+  # 🏗️  BUILD & PUSH PHASE
+  # ============================================================
+  build:
+    name: 🏗️ Build & Push Docker Image
+    runs-on: ubuntu-latest
+
+    outputs:
+      tag_build: ${{ steps.tags.outputs.tag_build }}
+      tag_commit: ${{ steps.tags.outputs.tag_commit }}
+      app_name: ${{ steps.name.outputs.app_name }}
+      image_repo: ${{ steps.name.outputs.image_repo }}
+      container_port: ${{ steps.port.outputs.container_port }}
+      branch_name: ${{ steps.name.outputs.branch_name }}
+
+    steps:
+      - name: 🧾 Checkout Source
+        uses: actions/checkout@v4
+
+      - name: 🧩 Set Application Name
+        id: name
+        run: |
+          RAW_NAME=$(basename "${GITHUB_REPOSITORY}")
+          APP_NAME=$(echo "$RAW_NAME" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9-]/-/g')
+
+          if [ -z "$APP_NAME" ]; then
+            echo "ERROR: APP_NAME is empty. Using fallback value."
+            APP_NAME="default-app-name"
+          fi
+
+          BRANCH_NAME="${GITHUB_REF##*/}"
+          IMAGE_REPO="${APP_NAME}-${BRANCH_NAME}"
+
+          echo "app_name=${APP_NAME}" >> $GITHUB_OUTPUT
+          echo "image_repo=${IMAGE_REPO}" >> $GITHUB_OUTPUT
+          echo "branch_name=${BRANCH_NAME}" >> $GITHUB_OUTPUT
+          echo "✅ Application Name: ${APP_NAME}"
+          echo "✅ Image Repository: ${IMAGE_REPO}"
+
+      - name: 🔍 Extract Exposed Port
+        id: port
+        run: |
+          PORT=$(grep -i '^EXPOSE ' Dockerfile | awk '{print $2}' | head -n 1)
+          if [ -z "$PORT" ]; then
+            PORT=3000
+          fi
+          echo "container_port=${PORT}" >> $GITHUB_OUTPUT
+          echo "✅ Detected container port: $PORT"
+
+      - name: 🔐 Login to Private Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY_HOST }}
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+
+      - name: 🏷️ Generate Image Tags
+        id: tags
+        run: |
+          TAG_BUILD="build-${{ github.run_number }}"
+          TAG_COMMIT="${GITHUB_SHA::7}"
+          echo "tag_build=${TAG_BUILD}" >> $GITHUB_OUTPUT
+          echo "tag_commit=${TAG_COMMIT}" >> $GITHUB_OUTPUT
+          echo "✅ Tags Generated: $TAG_BUILD ($TAG_COMMIT)"
+
+      - name: 📦 Build & Push Image
+        run: |
+          IMAGE_REPO="${{ steps.name.outputs.image_repo }}"
+          TAG_BUILD="${{ steps.tags.outputs.tag_build }}"
+          TAG_COMMIT="${{ steps.tags.outputs.tag_commit }}"
+          REGISTRY="${{ env.REGISTRY_HOST }}"
+          API_URL="${{ secrets.NEXT_PUBLIC_API_URL_DEV }}"
+
+          echo "Building image: ${REGISTRY}/${IMAGE_REPO}:${TAG_BUILD}"
+
+          docker build \
+            --build-arg NEXT_PUBLIC_API_URL="${API_URL}" \
+            --build-arg NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN="${{ secrets.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN }}" \
+            --build-arg NEXT_PUBLIC_POSTHOG_HOST="${{ secrets.NEXT_PUBLIC_POSTHOG_HOST }}" \
+            --tag "${REGISTRY}/${IMAGE_REPO}:${TAG_BUILD}" \
+            --tag "${REGISTRY}/${IMAGE_REPO}:${TAG_COMMIT}" \
+            --tag "${REGISTRY}/${IMAGE_REPO}:latest" \
+            .
+
+          docker push "${REGISTRY}/${IMAGE_REPO}:${TAG_BUILD}"
+          docker push "${REGISTRY}/${IMAGE_REPO}:${TAG_COMMIT}"
+          docker push "${REGISTRY}/${IMAGE_REPO}:latest"
+
+      - name: 🔍 Verify Image Tags in Registry
+        run: |
+          IMAGE_REPO="${{ steps.name.outputs.image_repo }}"
+          echo "Checking available tags for ${IMAGE_REPO}..."
+          curl -s -u ${{ secrets.REGISTRY_USERNAME }}:${{ secrets.REGISTRY_PASSWORD }} \
+            https://${{ env.REGISTRY_HOST }}/v2/${IMAGE_REPO}/tags/list | jq
+
+  # ============================================================
+  # 🚀 DEPLOY PHASE
+  # ============================================================
+  deploy:
+    name: 🚀 Deploy to Remote Server
+    runs-on: ubuntu-latest
+    needs: build
+
+    env:
+      TAG_BUILD: ${{ needs.build.outputs.tag_build }}
+      APP_NAME: ${{ needs.build.outputs.app_name }}
+      IMAGE_REPO: ${{ needs.build.outputs.image_repo }}
+      CONTAINER_PORT: ${{ needs.build.outputs.container_port }}
+      BRANCH_NAME: ${{ needs.build.outputs.branch_name }}
+
+    steps:
+      - name: 🚀 Deploy via SSH
+        uses: appleboy/ssh-action@v1.1.0
+        with:
+          host: ${{ secrets.APP_HOST }}
+          username: ${{ secrets.APP_USER }}
+          key: ${{ secrets.APP_SSH_KEY }}
+          port: ${{ secrets.APP_SSH_PORT }}
+          envs: REGISTRY_HOST,IMAGE_REPO,TAG_BUILD,APP_NAME,BRANCH_NAME,CONTAINER_PORT,HOST_PORT
+          script: |
+            IMAGE="${REGISTRY_HOST}/${IMAGE_REPO}:${TAG_BUILD}"
+            CONTAINER_NAME="${APP_NAME}-${BRANCH_NAME}"
+
+            echo "📦 Deploying $CONTAINER_NAME using image: $IMAGE"
+            docker login ${REGISTRY_HOST} -u ${{ secrets.REGISTRY_USERNAME }} -p ${{ secrets.REGISTRY_PASSWORD }}
+            docker pull $IMAGE
+
+            echo "🧹 Cleaning up old container..."
+            docker stop $CONTAINER_NAME || true
+            docker rm $CONTAINER_NAME || true
+
+            echo "🚀 Starting new container..."
+            docker run -d \
+              --name $CONTAINER_NAME \
+              -p 0.0.0.0:${HOST_PORT}:${CONTAINER_PORT} \
+              -e CLOUDINARY_CLOUD_NAME=${{ secrets.CLOUDINARY_CLOUD_NAME }} \
+              -e CLOUDINARY_API_KEY=${{ secrets.CLOUDINARY_API_KEY }} \
+              -e CLOUDINARY_API_SECRET=${{ secrets.CLOUDINARY_API_SECRET }} \
+              --restart=always \
+              $IMAGE
+
+            echo "✅ Deployment successful. External Port: ${HOST_PORT}, Internal Port: ${CONTAINER_PORT}"
+
+  # ============================================================
+  # 🧽 CLEANUP & MAINTENANCE
+  # ============================================================
+  cleanup:
+    name: 🧽 Cleanup Old Registry Tags
+    runs-on: ubuntu-latest
+    needs: build
+    if: always()
+
+    env:
+      IMAGE_REPO: ${{ needs.build.outputs.image_repo }}
+
+    steps:
+      - name: 🧹 Delete Old Image Tags (Keep Last 5)
+        run: |
+          echo "🧾 Fetching all tags for ${IMAGE_REPO}..."
+          TAGS=$(curl -s -u ${{ secrets.REGISTRY_USERNAME }}:${{ secrets.REGISTRY_PASSWORD }} \
+            https://${{ env.REGISTRY_HOST }}/v2/${IMAGE_REPO}/tags/list | jq -r '.tags[]' 2>/dev/null | sort)
+
+          if [ -z "$TAGS" ]; then
+            echo "⚠️ No tags found or failed to fetch. Skipping cleanup."
+            exit 0
+          fi
+
+          KEEP=$(echo "$TAGS" | tail -n 5)
+          echo "🛡️ Keeping latest 5 tags: $KEEP"
+
+          for TAG in $TAGS; do
+            if ! echo "$KEEP" | grep -q "^${TAG}$"; then
+              DIGEST=$(curl -sI -u ${{ secrets.REGISTRY_USERNAME }}:${{ secrets.REGISTRY_PASSWORD }} \
+                -H "Accept: application/vnd.docker.distribution.manifest.v2+json" \
+                https://${{ env.REGISTRY_HOST }}/v2/${IMAGE_REPO}/manifests/$TAG | \
+                grep -i Docker-Content-Digest | awk '{print $2}' | tr -d '\r')
+              if [ -n "$DIGEST" ]; then
+                echo "🗑️ Deleting old tag: $TAG"
+                curl -s -u ${{ secrets.REGISTRY_USERNAME }}:${{ secrets.REGISTRY_PASSWORD }} \
+                  -X DELETE https://${{ env.REGISTRY_HOST }}/v2/${IMAGE_REPO}/manifests/$DIGEST
+              fi
+            fi
+          done
+
+          echo "✅ Cleanup completed for ${IMAGE_REPO}."

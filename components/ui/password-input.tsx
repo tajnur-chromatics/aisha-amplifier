@@ -1,0 +1,47 @@
+"use client"
+
+import { EyeIcon, EyeOffIcon } from "lucide-react"
+import { useId, useState, forwardRef } from "react"
+import { Input } from "@/components/ui/input"
+import { cn } from "@/lib/utils"
+
+type PasswordInputProps = React.InputHTMLAttributes<HTMLInputElement>
+
+const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
+  ({ className, ...props }, ref) => {
+    const [isVisible, setIsVisible] = useState<boolean>(false)
+    const id = useId()
+
+    const toggleVisibility = () => setIsVisible(prevState => !prevState)
+
+    return (
+      <div className="relative">
+        <Input
+          id={id}
+          className={cn("pe-9", className)}
+          type={isVisible ? "text" : "password"}
+          ref={ref}
+          {...props}
+        />
+        <button
+          className="absolute inset-y-0 end-0 flex h-full w-9 items-center justify-center rounded-e-lg text-muted-foreground/80 outline-offset-2 transition-colors hover:text-foreground focus:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring/70 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50"
+          type="button"
+          onClick={toggleVisibility}
+          aria-label={isVisible ? "Hide password" : "Show password"}
+          aria-pressed={isVisible}
+          aria-controls={id}
+        >
+          {isVisible ? (
+            <EyeOffIcon size={16} strokeWidth={2} aria-hidden="true" />
+          ) : (
+            <EyeIcon size={16} strokeWidth={2} aria-hidden="true" />
+          )}
+        </button>
+      </div>
+    )
+  }
+)
+
+PasswordInput.displayName = "PasswordInput"
+
+export { PasswordInput }

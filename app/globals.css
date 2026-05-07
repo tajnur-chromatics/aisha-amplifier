@@ -1,0 +1,1511 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+/* View Transition API - animated theme toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand-ai: var(--brand-ai);
+  --font-sans: var(--font-urbanist);
+  --font-mono: var(--font-urbanist);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-logo: var(--sidebar-logo-color);
+  --color-sidebar-group-label: var(--sidebar-group-label-color);
+  --color-sidebar-item: var(--sidebar-item-color);
+  --color-sidebar-item-active: var(--sidebar-item-active-color);
+  --color-sidebar-item-active-bg: var(--sidebar-item-active-bg);
+  --color-sidebar-back-bg: var(--sidebar-back-bg);
+  --sidebar-shadow: var(--sidebar-shadow);
+  --sidebar-backdrop-blur: var(--sidebar-backdrop-blur);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success); /* Add success color variable */
+  --color-info: var(--info); /* Add info color variable */
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-button: var(--button);
+  --color-card-secondary: var(--card-secondary);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --color-scheduled: var(--color-scheduled);
+  --color-published: var(--color-published);
+  --color-draft: var(--color-draft);
+  --color-failed: var(--color-failed);
+  --color-cancelled: var(--color-cancelled);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-600: var(--color-600);
+  --color-400: var(--color-400);
+  --color-checkbox-border: var(--checkbox-border);
+  --color-btn-secondary-bg: var(--btn-secondary-bg);
+  --animate-shiny-text: shiny-text 8s infinite;
+  @keyframes shiny-text {
+    0%,
+    90%,
+    100% {
+      background-position: calc(-100% - var(--shiny-width)) 0;
+    }
+    30%,
+    60% {
+      background-position: calc(100% + var(--shiny-width)) 0;
+    }
+  }
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+  @keyframes shimmer-slide {
+    to {
+      transform: translate(calc(100cqw - 100%), 0);
+    }
+  }
+  @keyframes spin-around {
+    0% {
+      transform: translateZ(0) rotate(0);
+    }
+    15%,
+    35% {
+      transform: translateZ(0) rotate(90deg);
+    }
+    65%,
+    85% {
+      transform: translateZ(0) rotate(270deg);
+    }
+    100% {
+      transform: translateZ(0) rotate(360deg);
+    }
+  }
+  --animate-orbit: orbit calc(var(--duration) * 1s) linear infinite;
+  @keyframes orbit {
+    0% {
+      transform: rotate(calc(var(--angle) * 1deg)) translateY(calc(var(--radius) * 1px))
+        rotate(calc(var(--angle) * -1deg));
+    }
+    100% {
+      transform: rotate(calc(var(--angle) * 1deg + 360deg)) translateY(calc(var(--radius) * 1px))
+        rotate(calc((var(--angle) * -1deg) - 360deg));
+    }
+  }
+  --animate-rainbow: rainbow var(--speed, 2s) infinite linear;
+  --color-color-5: var(--color-5);
+  --color-color-4: var(--color-4);
+  --color-color-3: var(--color-3);
+  --color-color-2: var(--color-2);
+  --color-color-1: var(--color-1);
+  @keyframes rainbow {
+    0% {
+      background-position: 0%;
+    }
+    100% {
+      background-position: 200%;
+    }
+  }
+  @keyframes rainbow {
+    0% {
+      background-position: 0%;
+    }
+    100% {
+      background-position: 200%;
+    }
+  }
+  --animate-shine: shine var(--duration) infinite linear;
+  @keyframes shine {
+    0% {
+      background-position: 0% 0%;
+    }
+    50% {
+      background-position: 100% 100%;
+    }
+    100% {
+      background-position: 0% 0%;
+    }
+  }
+}
+
+::selection {
+  background-color: var(--primary);
+  color: white;
+}
+
+:root {
+  --auth-header-height: 80px;
+  --radius: 0.625rem;
+  --background: oklch(0.971 0.002 51); /* #f6f5f4 */
+  --background-start: oklch(0.88 0.004 288);
+  --background-end: oklch(0.77 0.04 252);
+  --foreground: oklch(0.17 0.01 300); /* #252528 - text primary */
+  --card: oklch(1 0 0 / 34.9%);
+  --button: oklch(18.53, 17.62, 275.03);
+  --card-secondary: oklch(1 0 0 / 45%);
+  --card-foreground: oklch(0.17 0.01 300); /* #252528 - text primary */
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.17 0.01 300); /* #252528 - text primary */
+  --primary: oklch(0.6368 0.2078 25.33);
+  --primary-foreground: oklch(0.7793 0.1291 20.43);
+  --secondary: oklch(1 0 0 / 54.9%);
+  --secondary-foreground: oklch(0.381 0.0318 270.45);
+  /* #3C4254 - text secondary */ --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.4721 0.016 290.37); /* #5B5A64 - text secondary */
+  --accent: oklch(89.527% 0.00107 11.92);
+  --accent-foreground: oklch(0.17 0.01 300); /* #252528 - text primary */
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --success: oklch(61.3% 0.16 153); /* Added: Approx #0EA85C */
+  --info: oklch(0.585 0.185 250); /* #1877F2 - info color */
+  --border: oklch(0.9276 0.0058 264.53);
+  --input: oklch(0.862 0 0);
+  --ring: oklch(0.858 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.9821 0 0); /* rgba(255, 255, 255, 0.2) - glassmorphism */
+  --sidebar-foreground: oklch(0.17 0.01 300); /* #252528 - text primary */
+  --sidebar-primary: oklch(0.185 0.025 275); /* #1F263E - primary color */
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.93 0.008 85);
+  --sidebar-accent-foreground: oklch(0.17 0.01 300); /* #252528 - text primary */
+  --sidebar-border: oklch(0.922 0 0 / 0.1);
+  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+  --sidebar-backdrop-blur: 6px;
+  --btn-primary-fg: #01020d;
+  --btn-secondary-bg: #2f356b;
+  --sidebar-logo-color: #01020d;
+  --sidebar-group-label-color: #677087;
+  --sidebar-item-color: #20263a;
+  --sidebar-item-active-color: #01020d;
+  --sidebar-item-active-bg: #ffffff;
+  --sidebar-back-bg: #f9f9f9;
+  --color-1: oklch(66.2% 0.225 25.9);
+  --color-2: oklch(60.4% 0.26 302);
+  --color-3: oklch(69.6% 0.165 251);
+  --color-4: oklch(80.2% 0.134 225);
+  --color-5: oklch(90.7% 0.231 133);
+  --color-6: oklch(0.4721 0.016 290.37);
+  --color-600: oklch(0.2657 0.0055 286.02);
+  --color-400: oklch(0.4721 0.016 290.37);
+  --checkbox-border: #707996; /* Figma spec - checkbox border color */
+  --color-scheduled: oklch(0.5891 0.2029 257.86);
+  --color-draft: oklch(0.4721 0.016 290.37);
+  --color-published: oklch(0.7019 0.15768 160.4375);
+  --color-failed: oklch(0.577 0.245 27.325);
+  --color-cancelled: oklch(0.922 0 0);
+
+  /* tiktok icon color */
+  --icon-main: #252528;
+  --icon-accent-pink: #ff004f;
+  --icon-accent-cyan: #00f2ea;
+}
+
+.dark {
+  --background: oklch(0.183 0.055 274); /* #0b0f2a */
+  --background-start: oklch(0.0946 0.035 269.5);
+  --background-end: oklch(0.0946 0.035 269.5);
+  --foreground: oklch(0.95 0 0); /* Dark mode text primary */
+  --card: oklch(1 0 0 / 10.2%);
+  --card-secondary: oklch(0.269 0 0);
+  --card-foreground: oklch(0.95 0 0); /* Dark mode text primary */
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.95 0 0); /* Dark mode text primary */
+  --primary: oklch(0.6368 0.2078 25.33);
+  --primary-foreground: oklch(0.7793 0.1291 20.43);
+  --secondary: oklch(1 0 0 / 10.2%);
+  --secondary-foreground: oklch(0.95 0 0); /* Dark mode text primary */
+  --muted: oklch(0.0946 0.035 269.5);
+  --muted-foreground: oklch(0.65 0 0); /* Dark mode text secondary */
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.95 0 0); /* Dark mode text primary */
+  --destructive: oklch(0.704 0.191 22.216);
+  --success: oklch(61.3% 0.16 153); /* This is fine, it's the definition for dark mode */
+  --info: oklch(0.68 0.2 250); /* Dark mode info - lighter blue */
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(1 0 0 / 5.1%); /* Dark mode glassmorphism */
+  --sidebar-foreground: oklch(0.95 0 0); /* Dark mode text primary */
+  --sidebar-primary: oklch(0.75 0.03 260); /* Dark mode primary - light blue-gray */
+  --sidebar-primary-foreground: oklch(0.145 0 0);
+  --sidebar-accent: oklch(0.7 0.05 277 / 15%);
+  --sidebar-accent-foreground: oklch(0.95 0 0); /* Dark mode text primary */
+  --sidebar-border: oklch(1 0 0 / 0.1);
+  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+  --sidebar-backdrop-blur: 6px;
+  --sidebar-logo-color: #ffbf00;
+  --sidebar-group-label-color: #677087;
+  --sidebar-item-color: #9da6c0;
+  --sidebar-item-active-color: #ffffff;
+  --sidebar-item-active-bg: rgba(186, 195, 221, 0.1);
+  --sidebar-back-bg: rgba(186, 195, 221, 0.02);
+  --color-1: oklch(66.2% 0.225 25.9);
+  --color-2: oklch(60.4% 0.26 302);
+  --color-3: oklch(69.6% 0.165 251);
+  --color-4: oklch(80.2% 0.134 225);
+  --color-5: oklch(90.7% 0.231 133);
+  --color-6: oklch(0.4721 0.016 290.37);
+  --checkbox-border: #707996; /* Figma spec - checkbox border color */
+  --color-scheduled: oklch(0.5891 0.2029 257.86);
+  --color-draft: oklch(0.4721 0.016 290.37);
+  --color-published: oklch(0.7019 0.15768 160.4375);
+  --color-failed: oklch(0.577 0.245 27.325);
+  --color-cancelled: oklch(0.922 0 0);
+  /* tiktok icon color */
+  --icon-main: #ffffff;
+  --icon-accent-pink: #ff5c8a;
+  --icon-accent-cyan: #5ff3ea;
+}
+/* For tiktok icon */
+.platform-icon {
+  --icon-primary: currentColor;
+}
+button[data-selected="true"] .platform-icon {
+  --icon-primary: currentColor;
+}
+
+/* TikTok icon: swap --icon-primary when selected so it contrasts with bg */
+.tiktok-icon-active {
+  --icon-primary: #ffffff;
+}
+
+.dark .tiktok-icon-active {
+  --icon-primary: #000000;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Custom scrollbar styling for cross-browser consistency */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(0.7 0 0 / 40%) transparent;
+  }
+
+  .dark * {
+    scrollbar-color: oklch(0.5 0 0 / 40%) transparent;
+  }
+
+  /* Webkit browsers (Chrome, Safari, Edge) */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: oklch(0.7 0 0 / 40%);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: oklch(0.6 0 0 / 60%);
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background-color: oklch(0.5 0 0 / 40%);
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background-color: oklch(0.6 0 0 / 60%);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+/* onboarding gradient text */
+.dark .onboarding-header-gradient {
+  background-image: linear-gradient(90deg, #facece 0%, #ef4444 100%);
+}
+
+.onboarding-header-gradient {
+  background-image: linear-gradient(90deg, #20263a 0%, #ef4444 100%);
+}
+
+/* Video Player Styles */
+@layer components {
+  .primary-btn {
+    background: linear-gradient(90deg, #ffdb70 0%, #ffbf00 100%);
+    color: var(--btn-primary-fg);
+    position: relative;
+    overflow: hidden;
+    transition: filter 0.25s ease;
+  }
+
+  .primary-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      transparent 0%,
+      transparent 30%,
+      rgba(255, 255, 255, 0.4) 50%,
+      transparent 70%,
+      transparent 100%
+    );
+  }
+
+  .primary-btn:hover {
+    filter: brightness(1.05);
+    color: var(--btn-primary-fg);
+  }
+
+  .primary-btn:hover::after {
+    animation: shine-sweep 1s ease-in-out;
+  }
+
+  @keyframes shine-sweep {
+    0% {
+      left: -100%;
+    }
+    100% {
+      left: 120%;
+    }
+  }
+
+  @keyframes skeleton-shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    50% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+  .secondary-btn {
+    background: var(--primary);
+    opacity: 0.1;
+    color: var(--primary);
+  }
+  /* Gradient Background */
+  .bg-gradient-main {
+    background: linear-gradient(180deg, #dddddd 0%, #b1bfda 100%), #eaebed;
+    background-attachment: fixed;
+  }
+
+  .dark .bg-gradient-main {
+    background: linear-gradient(to bottom, var(--background-start), var(--background-end));
+    background-attachment: fixed;
+  }
+
+  /* Sidebar Glassmorphism */
+  [data-sidebar="sidebar"] {
+    background: var(--sidebar) !important;
+    box-shadow: var(--sidebar-shadow);
+    backdrop-filter: blur(var(--sidebar-backdrop-blur));
+    -webkit-backdrop-filter: blur(var(--sidebar-backdrop-blur));
+  }
+
+  /* Dark mode sidebar uses a gradient instead of the solid/glassmorphism --sidebar value */
+  .dark [data-sidebar="sidebar"] {
+    background: linear-gradient(to bottom right, #0b0f2a, #151c47) !important;
+  }
+
+  /* Mobile Sidebar - Inherits background from [data-sidebar="sidebar"], disables blur since Sheet has no content behind it */
+  [data-sidebar="sidebar"][data-mobile="true"] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Dark mode mobile sidebar needs an opaque background since --sidebar is semi-transparent and blur is disabled */
+  .dark [data-sidebar="sidebar"][data-mobile="true"] {
+    background: var(--background) !important;
+  }
+
+  /* Private Layout Header Glassmorphism */
+  .private-header {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  .dark .private-header {
+    background: rgba(52, 52, 52, 0.1);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  /* Hide default video controls (except for videos with show-controls class) */
+  video:not(.show-controls)::-webkit-media-controls {
+    display: none !important;
+  }
+  video:not(.show-controls)::-webkit-media-controls-enclosure {
+    display: none !important;
+  }
+  video:not(.show-controls)::-moz-media-controls {
+    display: none !important;
+  }
+  video:not(.show-controls)::-ms-media-controls {
+    display: none !important;
+  }
+
+  /* Custom progress bar styling */
+  .video-progress-bar {
+    position: relative;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: height 0.2s ease;
+  }
+
+  .video-progress-bar:hover {
+    height: 8px;
+  }
+
+  .video-progress-fill {
+    height: 100%;
+    background: var(--primary);
+    transition: width 0.1s linear;
+  }
+
+  /* Smooth transitions for video player */
+  .video-player-container {
+    transition: all 0.3s ease;
+  }
+
+  .video-player-container:fullscreen {
+    padding: 0;
+    margin: 0;
+  }
+}
+
+/* @layer utilities {
+  .glossy {
+    box-shadow:
+      -1px -1px 0px rgba(255, 255, 255, 0.2),
+      0 2px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s;
+  }
+
+  .glossy:hover {
+    transform: scale(1.0);
+  }
+} */
+
+/* Prose/Typography customizations to match theme */
+.prose {
+  --tw-prose-hr: var(--border);
+  --tw-prose-quote-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+  --tw-prose-th-borders: var(--border);
+}
+
+.prose :where(hr):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  border-color: var(--border);
+}
+
+.prose :where(blockquote):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  border-left-color: var(--border);
+}
+
+.prose :where(thead th):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  border-bottom-color: var(--border);
+}
+
+.prose :where(tbody td, tfoot td):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  border-bottom-color: var(--border);
+}
+
+.prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  background-color: var(--muted);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  font-weight: 500;
+}
+
+.prose :where(pre):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  background-color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+@layer utilities {
+  .glossy {
+    /* background-image: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.01) 0%,
+      rgba(255, 255, 255, 0.01) 20%,
+      transparent 100%,
+      rgba(255, 255, 255, 0.01) 80%,
+      rgba(255, 255, 255, 0.01) 100%
+    ); */
+    box-shadow:
+      inset 1px 1px 0px rgba(255, 255, 255, 0.15),
+      /* Top-Left White Edge */ inset -1px -1px 0px rgba(255, 255, 255, 0.15); /* Bottom-Right white Edge */
+    transition: transform 0.3s ease;
+  }
+
+  .glossy:hover {
+    transform: scale(1.05);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Fade-in animation for brand plan slider */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out;
+  }
+
+  .animate-skeleton-shimmer {
+    animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  }
+}
+
+@property --gradient-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotate-gradient {
+  to {
+    --gradient-angle: 360deg;
+  }
+}
+
+.animated-border {
+  --gradient-angle: 0deg;
+  background:
+    linear-gradient(#faf0ee, #faf0ee) padding-box,
+    conic-gradient(from var(--gradient-angle), #f9432b, #fff5f3, #fce7c2, #fff5f3, #f9432b) border-box;
+  border: 2px solid transparent;
+  animation: rotate-gradient 3s linear infinite;
+}
+
+/* ======== new dashboard classes ============== */
+
+.animated-border-2 {
+  --gradient-angle: 0deg;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    conic-gradient(
+      from var(--gradient-angle),
+      #ef4444,
+      #ffbaba,
+      #ffcbdb,
+      #ffcbdb,
+      #ffc4bc,
+      #f9432b,
+      #ffc4bc,
+      #ffcbdb,
+      #ffcbdb,
+      #ffbaba,
+      #ef4444
+    )
+    border-box;
+  border: 2px solid transparent;
+  animation: rotate-gradient 10s linear infinite;
+}
+/* can be kept only the capitalized color as well, with repetative middle colors */
+.dark .animated-border-2 {
+  --gradient-angle: 0deg;
+  background:
+    linear-gradient(#070707, #161515) padding-box,
+    conic-gradient(from var(--gradient-angle), #ef4444, #ffbaba, #ffc4bc, #f9432b, #ffc4bc, #ffbaba, #ef4444) border-box;
+  border: 2px solid transparent;
+  animation: rotate-gradient 10s linear infinite;
+}
+
+/* =========  ============= final codes with dark/light mode visibility ================== =============== */
+
+/* two corner color for dashboard page */
+.gradient-border-wrapper {
+  padding: 3px;
+  /* border-radius: 1.5rem; */
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    #f3f3f5 0deg,
+    #f3f3f5 50deg,
+    #faa7d3 75deg,
+    #f3f3f5 100deg,
+    #f3f3f5 260deg,
+    #ffb7ad 285deg,
+    #f3f3f5 310deg,
+    #f3f3f5 360deg
+  );
+}
+
+.gradient-border-wrapper > div {
+  /* border-radius: calc(1.5rem - 3px); */
+  background: #f3f3f5;
+}
+
+.dark .gradient-border-wrapper {
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    #161616 0deg,
+    #161616 50deg,
+    #9b1b5f 75deg,
+    #161616 100deg,
+    #161616 260deg,
+    #96291a 285deg,
+    #161616 310deg,
+    #161616 360deg
+  );
+}
+
+.dark .gradient-border-wrapper > div {
+  background: #161616;
+}
+
+/* two corner color for content-assistant */
+@property --chat-border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.chat-gradient-border {
+  padding: 2px;
+  border-radius: 1.5rem;
+  background: conic-gradient(
+    from var(--chat-border-angle),
+    #ef4444,
+    #f97316,
+    #ef4444,
+    #ef444440,
+    transparent,
+    #ef444440,
+    #ef4444,
+    #f97316,
+    #ef4444
+  );
+  animation: chat-border-spin 8s linear infinite;
+}
+
+.chat-gradient-border > div {
+  border-radius: calc(1.5rem - 2px);
+  background: white;
+}
+
+.dark .chat-gradient-border {
+  padding: 2px;
+}
+
+.dark .chat-gradient-border > div {
+  border-radius: calc(1.5rem - 3px);
+  background: #1a1b25;
+}
+
+@keyframes chat-border-spin {
+  to {
+    --chat-border-angle: 360deg;
+  }
+}
+/* send button border for content assistant */
+.send-gradient-border {
+  position: relative;
+  border-radius: 1.5rem;
+  padding: 1.5px;
+  background: linear-gradient(to right, #2b80fff3 0%, #fec6d6 40%, #fec6d6 60%, #ef4444f1 100%);
+}
+
+.send-gradient-border > div {
+  border-radius: calc(1.5rem - 1.5px);
+  background: white;
+}
+
+.dark .send-gradient-border {
+  background: linear-gradient(to right, #2b80fff3 0%, #fec6d6c0 40%, #fec6d6a6 60%, #ef4444f1 100%);
+}
+
+.dark .send-gradient-border > div {
+  background: #1a1b25;
+}
+
+/* two corner color for inactive aisha card */
+.border-card {
+  padding: 8px;
+  /* border-radius: 1.5rem; */
+  overflow: hidden;
+  background: conic-gradient(
+    from -11deg at 50% 50%,
+    #ffffff 0deg,
+    #ffffff 20deg,
+    rgba(173, 70, 255, 0.05) 35deg,
+    rgba(173, 70, 255, 0.12) 50deg,
+    rgba(173, 70, 255, 0.4) 75deg,
+    rgba(173, 70, 255, 0.12) 100deg,
+    rgba(173, 70, 255, 0.05) 115deg,
+    #ffffff 135deg,
+    #ffffff 245deg,
+    rgba(239, 68, 68, 0.05) 260deg,
+    rgba(239, 68, 68, 0.12) 280deg,
+    rgba(239, 68, 68, 0.4) 310deg,
+    rgba(239, 68, 68, 0.12) 335deg,
+    rgba(239, 68, 68, 0.05) 350deg,
+    #ffffff 360deg
+  );
+}
+
+.border-card > div {
+  /* border-radius: calc(1.5rem - 3px); */
+  background: #eceff5;
+}
+
+.dark .border-card {
+  background: conic-gradient(
+    from -11deg at 50% 50%,
+    #1f2937 0deg,
+    #1f2937 20deg,
+    rgba(173, 70, 255, 0.05) 35deg,
+    rgba(173, 70, 255, 0.15) 50deg,
+    rgba(173, 70, 255, 0.5) 75deg,
+    rgba(173, 70, 255, 0.15) 100deg,
+    rgba(173, 70, 255, 0.05) 115deg,
+    #1f2937 135deg,
+    #1f2937 245deg,
+    rgba(239, 68, 68, 0.05) 260deg,
+    rgba(239, 68, 68, 0.15) 280deg,
+    rgba(239, 68, 68, 0.5) 310deg,
+    rgba(239, 68, 68, 0.15) 335deg,
+    rgba(239, 68, 68, 0.05) 350deg,
+    #1f2937 360deg
+  );
+}
+
+.dark .border-card > div {
+  background: #111827;
+}
+
+/* only one corner */
+/* .gradient-border-single-edge {
+  padding: 5px;
+  border-radius: 1.5rem;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    #FFFFFF 0deg,
+    #FFFFFF 260deg,
+    #AD46FF 285deg,
+    #FFFFFF 310deg,
+    #FFFFFF 360deg
+  );
+}
+
+.gradient-border-single-edge > div {
+  border-radius: calc(1.5rem - 3px);
+  background: white;
+}
+
+.dark .gradient-border-single-edge {
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    #1A1B25 0deg,
+    #1A1B25 260deg,
+    #AD46FF 285deg,
+    #1A1B25 310deg,
+    #1A1B25 360deg
+  );
+}
+
+.dark .gradient-border-single-edge > div {
+  background: #1A1B25;
+} */
+
+/* Base structure */
+/* .gradient-border-single-edge {
+  --accent-color: #AD46FF;
+  --bg-light: #FFFFFF;
+  --bg-dark: #1A1B25;
+
+  padding: 5px;
+  border-radius: 1.5rem;
+  background: conic-gradient(
+    from -5deg at 50% 50%,
+    var(--bg-light) 0deg,
+    var(--bg-light) 260deg,
+    var(--accent-color) 285deg,
+    var(--bg-light) 310deg,
+    var(--bg-light) 360deg
+  );
+} */
+
+/* .gradient-border-single-edge{
+  padding: 5px;
+  border-radius: 1.5rem;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    #FFFFFF 0deg,
+    #FFFFFF 250deg,
+    #FFFFFF 260deg,
+    #FFFFFF 270deg,
+    #3B82F6 280deg,
+    #FFFFFF 290deg,
+    #FFFFFF 300deg,
+    #FFFFFF 310deg,
+    #FFFFFF 360deg
+  );
+} */
+
+.gradient-border-single-edge {
+  padding: 5px;
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(circle 80px at 30px 30px, var(--accent-color) 0%, var(--accent-color) 20%, transparent 70%), #f9f9f9;
+}
+
+.gradient-border-single-edge > div {
+  border-radius: calc(1.5rem - 3px);
+  background: #f9f9f9;
+}
+
+.dark .gradient-border-single-edge {
+  padding: 5px;
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(circle 80px at 30px 30px, var(--accent-color) 0%, var(--accent-color) 20%, transparent 70%), #2e2e2e;
+}
+
+.dark .gradient-border-single-edge > div {
+  background: #2e2e2e;
+}
+
+/* Color variants — just override the variable */
+.gradient-border-single-edge.violet {
+  --accent-color: #ad46ff;
+}
+
+.gradient-border-single-edge.amber {
+  --accent-color: #fe9a00;
+}
+
+.gradient-border-single-edge.red {
+  --accent-color: #dc2626;
+}
+
+.gradient-border-single-edge.orange {
+  --accent-color: #ff6900;
+}
+.gradient-border-single-edge.blue {
+  --accent-color: #2b7fff;
+}
+.gradient-border-single-edge.green {
+  --accent-color: #16a34a;
+}
+
+/* Animated rotating border for pending decision cards */
+@property --pending-border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.gradient-border-animated {
+  padding: 5px;
+  border-radius: 1.5rem;
+  background: conic-gradient(
+    from var(--pending-border-angle) at 50% 50%,
+    #f9f9f9 0deg,
+    #f9f9f9 20deg,
+    color-mix(in srgb, var(--accent-color) 5%, transparent) 35deg,
+    color-mix(in srgb, var(--accent-color) 12%, transparent) 50deg,
+    color-mix(in srgb, var(--accent-color) 40%, transparent) 75deg,
+    color-mix(in srgb, var(--accent-color) 12%, transparent) 100deg,
+    color-mix(in srgb, var(--accent-color) 5%, transparent) 115deg,
+    #f9f9f9 135deg,
+    #f9f9f9 360deg
+  );
+  animation: pending-border-spin 8s linear infinite;
+}
+
+.gradient-border-animated > div {
+  border-radius: calc(1.5rem - 3px);
+  background: #f9f9f9;
+}
+
+.dark .gradient-border-animated {
+  background: conic-gradient(
+    from var(--pending-border-angle) at 50% 50%,
+    #2e2e2e 0deg,
+    #2e2e2e 20deg,
+    color-mix(in srgb, var(--accent-color) 5%, transparent) 35deg,
+    color-mix(in srgb, var(--accent-color) 15%, transparent) 50deg,
+    color-mix(in srgb, var(--accent-color) 50%, transparent) 75deg,
+    color-mix(in srgb, var(--accent-color) 15%, transparent) 100deg,
+    color-mix(in srgb, var(--accent-color) 5%, transparent) 115deg,
+    #2e2e2e 135deg,
+    #2e2e2e 360deg
+  );
+  animation: pending-border-spin 8s linear infinite;
+}
+
+.dark .gradient-border-animated > div {
+  background: #2e2e2e;
+}
+
+/* Reuse color variants from gradient-border-single-edge */
+.gradient-border-animated.violet {
+  --accent-color: #ad46ff;
+}
+.gradient-border-animated.amber {
+  --accent-color: #fe9a00;
+}
+.gradient-border-animated.red {
+  --accent-color: #dc2626;
+}
+.gradient-border-animated.orange {
+  --accent-color: #ff6900;
+}
+.gradient-border-animated.blue {
+  --accent-color: #2b7fff;
+}
+.gradient-border-animated.green {
+  --accent-color: #16a34a;
+}
+
+@keyframes pending-border-spin {
+  to {
+    --pending-border-angle: 360deg;
+  }
+}
+
+/* Thinner, vivid red animated border for error cards */
+.gradient-border-animated-error {
+  padding: 2px;
+  border-radius: 1rem;
+  background: conic-gradient(
+    from var(--pending-border-angle) at 50% 50%,
+    #f9f9f9 0deg,
+    color-mix(in srgb, #ef4444 8%, transparent) 5deg,
+    color-mix(in srgb, #ef4444 20%, transparent) 20deg,
+    color-mix(in srgb, #ef4444 50%, transparent) 45deg,
+    #ef4444 80deg,
+    color-mix(in srgb, #ef4444 80%, transparent) 115deg,
+    color-mix(in srgb, #ef4444 50%, transparent) 145deg,
+    color-mix(in srgb, #ef4444 20%, transparent) 175deg,
+    color-mix(in srgb, #ef4444 8%, transparent) 200deg,
+    #f9f9f9 220deg,
+    #f9f9f9 360deg
+  );
+  animation: pending-border-spin 2s linear infinite;
+}
+
+.gradient-border-animated-error > div {
+  border-radius: calc(1rem - 2px);
+}
+
+.dark .gradient-border-animated-error {
+  background: conic-gradient(
+    from var(--pending-border-angle) at 50% 50%,
+    #2e2e2e 0deg,
+    color-mix(in srgb, #ef4444 10%, transparent) 5deg,
+    color-mix(in srgb, #ef4444 25%, transparent) 20deg,
+    color-mix(in srgb, #ef4444 60%, transparent) 45deg,
+    #ef4444 80deg,
+    color-mix(in srgb, #ef4444 80%, transparent) 115deg,
+    color-mix(in srgb, #ef4444 60%, transparent) 145deg,
+    color-mix(in srgb, #ef4444 25%, transparent) 175deg,
+    color-mix(in srgb, #ef4444 10%, transparent) 200deg,
+    #2e2e2e 220deg,
+    #2e2e2e 360deg
+  );
+  animation: pending-border-spin 2s linear infinite;
+}
+
+/* two corner with background */
+@property --glow-card-angle {
+  syntax: "<angle>";
+  initial-value: -10deg;
+  inherits: false;
+}
+
+.glow-card {
+  --glow-card-angle: -10deg;
+  padding: 8px;
+  overflow: hidden;
+  background: conic-gradient(
+    from var(--glow-card-angle) at 50% 50%,
+    #ffffff 0deg,
+    #ffffff 20deg,
+    rgba(173, 70, 255, 0.05) 35deg,
+    rgba(173, 70, 255, 0.12) 50deg,
+    rgba(173, 70, 255, 0.4) 75deg,
+    rgba(173, 70, 255, 0.12) 100deg,
+    rgba(173, 70, 255, 0.05) 115deg,
+    #ffffff 135deg,
+    #ffffff 245deg,
+    rgba(239, 68, 68, 0.05) 260deg,
+    rgba(239, 68, 68, 0.12) 280deg,
+    rgba(239, 68, 68, 0.4) 310deg,
+    rgba(239, 68, 68, 0.12) 335deg,
+    rgba(239, 68, 68, 0.05) 350deg,
+    #ffffff 360deg
+  );
+}
+
+.glow-card-animation {
+  animation: glow-card-rotate 8s linear infinite;
+}
+
+@keyframes glow-card-rotate {
+  to {
+    --glow-card-angle: 350deg;
+  }
+}
+
+.glow-card > div {
+  /* border-radius: calc(1.5rem - 3px); */
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 300px 300px at top left, rgba(239, 68, 68, 0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 300px 300px at top right, rgba(173, 70, 255, 0.35) 0%, transparent 60%), white;
+}
+
+.dark .glow-card {
+  --glow-card-angle: -11deg;
+  background: conic-gradient(
+    from var(--glow-card-angle) at 50% 50%,
+    #111827 0deg,
+    #111827 20deg,
+    rgba(173, 70, 255, 0.05) 35deg,
+    rgba(173, 70, 255, 0.15) 50deg,
+    rgba(173, 70, 255, 0.5) 75deg,
+    rgba(173, 70, 255, 0.15) 100deg,
+    rgba(173, 70, 255, 0.05) 115deg,
+    #111827 135deg,
+    #111827 245deg,
+    rgba(239, 68, 68, 0.05) 260deg,
+    rgba(239, 68, 68, 0.15) 280deg,
+    rgba(239, 68, 68, 0.5) 310deg,
+    rgba(239, 68, 68, 0.15) 335deg,
+    rgba(239, 68, 68, 0.05) 350deg,
+    #111827 360deg
+  );
+}
+
+.dark .glow-card > div {
+  background:
+    radial-gradient(ellipse 300px 300px at top left, rgba(239, 68, 68, 0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 300px 300px at top right, rgba(173, 70, 255, 0.35) 0%, transparent 60%), #111827;
+}
+
+/* two corner with background for ai planning */
+@property --ai-planning-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.ai-planning-glow-card {
+  position: relative;
+  padding: 3px;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  background: conic-gradient(
+    from var(--ai-planning-angle) at 50% 50%,
+    #ffffff 0deg,
+    #ffffff 50deg,
+    #ef4444 75deg,
+    #ffffff 100deg,
+    #ffffff 260deg,
+    #2b7fff 285deg,
+    #ffffff 310deg,
+    #ffffff 360deg
+  );
+  animation: ai-planning-border-spin 8s linear infinite;
+}
+
+@keyframes ai-planning-border-spin {
+  to {
+    --ai-planning-angle: 360deg;
+  }
+}
+
+/* Animated gradient border for Deep Insight button.
+ * Uses native border with background-clip so the ring is rendered
+ * by the browser at a perfectly even 1.5px on every side. */
+.deep-insight-btn-border {
+  display: inline-flex;
+  border: 1.5px solid transparent;
+  border-radius: 13.5px;
+  background: conic-gradient(
+      from var(--ai-planning-angle) at 50% 50%,
+      #ef4444 0deg,
+      #f8b4c4 90deg,
+      #2b7fff 180deg,
+      #f8b4c4 270deg,
+      #ef4444 360deg
+    )
+    border-box;
+  animation: ai-planning-border-spin 4s linear infinite;
+  cursor: pointer;
+}
+
+.deep-insight-btn-border > button {
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* Rotating shine sweep over the static gradient */
+.ai-planning-glow-card::before {
+  --gradient-angle: 0deg;
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--gradient-angle) at 50% 50%,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.6) 3deg,
+    transparent 12deg,
+    transparent 360deg
+  );
+  animation: rotate-gradient 8s linear infinite;
+  pointer-events: none;
+}
+
+.ai-planning-glow-card > div {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1.5rem - 3px);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 350px 250px at top left, rgba(43, 127, 255, 0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 350px 250px at top right, rgba(239, 68, 68, 0.35) 0%, transparent 60%), white;
+}
+
+.dark .ai-planning-glow-card {
+  background: conic-gradient(
+    from var(--ai-planning-angle) at 50% 50%,
+    #111827 0deg,
+    #111827 50deg,
+    #ef4444 75deg,
+    #111827 100deg,
+    #111827 260deg,
+    #2b7fff 285deg,
+    #111827 310deg,
+    #111827 360deg
+  );
+  animation: ai-planning-border-spin 8s linear infinite;
+}
+
+.dark .ai-planning-glow-card::before {
+  background: conic-gradient(
+    from var(--gradient-angle) at 50% 50%,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.3) 3deg,
+    transparent 12deg,
+    transparent 360deg
+  );
+}
+
+.dark .ai-planning-glow-card > div {
+  background:
+    radial-gradient(ellipse 350px 250px at top left, rgba(43, 127, 255, 0.4) 0%, transparent 60%),
+    radial-gradient(ellipse 350px 250px at top right, rgba(239, 68, 68, 0.35) 0%, transparent 60%), #111827;
+}
+
+/* ----- onboarding animations- -------- */
+/* globals.css */
+@keyframes pulse-ring-outer {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+}
+
+@keyframes pulse-ring-middle {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.8;
+  }
+}
+
+@keyframes pulse-ring-inner {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.9;
+  }
+}
+
+.animate-pulse-ring-outer {
+  animation: pulse-ring-outer 2s ease-in-out infinite;
+}
+
+.animate-pulse-ring-middle {
+  animation: pulse-ring-middle 2s ease-in-out infinite;
+  animation-delay: 0.2s;
+}
+
+.animate-pulse-ring-inner {
+  animation: pulse-ring-inner 2s ease-in-out infinite;
+  animation-delay: 0.4s;
+}
+
+/* Tab highlight pulse — used when summary cards focus a tab */
+@keyframes tab-highlight {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5);
+  }
+  25% {
+    box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+  75% {
+    box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.25);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+.animate-tab-highlight {
+  animation: tab-highlight 2s ease-out;
+}
+
+/* Automation status button — gradient border states
+   "all"     → green spinning gradient + shine sweep
+   "partial" → amber slow-pulsing gradient
+   "none"    → static red gradient (no animation) */
+
+@property --automation-border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* All active — green-to-cyan spinning gradient with shine */
+.automation-border-active {
+  position: relative;
+  overflow: hidden;
+  background: conic-gradient(
+    from var(--automation-border-angle) at 50% 50%,
+    #10b981,
+    #06b6d4,
+    #22d3ee,
+    #06b6d4,
+    #10b981
+  );
+  animation: automation-border-spin 3s linear infinite;
+}
+
+.automation-border-active::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    transparent 30%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 70%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  background-position: 200% 0;
+  animation: automation-shine 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Partial — amber slow-pulsing gradient */
+.automation-border-partial {
+  position: relative;
+  overflow: hidden;
+  background: conic-gradient(
+    from var(--automation-border-angle) at 50% 50%,
+    #f59e0b,
+    #fbbf24,
+    #fcd34d,
+    #fbbf24,
+    #f59e0b
+  );
+  animation: automation-border-spin 6s linear infinite;
+}
+
+/* None — static gray, no animation */
+.automation-border-none {
+  background: linear-gradient(135deg, #9ca3af, #d1d5db, #9ca3af);
+}
+
+/* Gradient text for active automation label — dark mode only */
+.dark .automation-text-active {
+  background: linear-gradient(90deg, #ffbf00 0%, #fff 98.71%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes automation-border-spin {
+  to {
+    --automation-border-angle: 360deg;
+  }
+}
+
+@keyframes automation-shine {
+  0%,
+  85%,
+  100% {
+    background-position: 200% 0;
+  }
+  15%,
+  30% {
+    background-position: -100% 0;
+  }
+}
+
+/* breathing animation */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.breathing-border {
+  background: conic-gradient(
+    from var(--angle) at 50% 50%,
+    #f3f3f5 0deg,
+    #f3f3f5 30deg,
+    #c480fc 70deg,
+    #fa9852 110deg,
+    #f3f3f5 150deg,
+    #f3f3f5 360deg
+  );
+  animation: rotate-border 4s linear infinite;
+}
+
+.dark .breathing-border {
+  background: conic-gradient(
+    from var(--angle) at 50% 50%,
+    #2e2e2e 0deg,
+    #2e2e2e 30deg,
+    #c480fc 70deg,
+    #fa9852 110deg,
+    #2e2e2e 150deg,
+    #2e2e2e 360deg
+  );
+}
+
+@keyframes rotate-border {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* Typing indicator - Messenger-style sequential bounce */
+@keyframes typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.typing-dot {
+  animation: typing-bounce 1.4s ease-in-out infinite;
+}
+
+/* Staggered delay utility classes for typing dots.
+   Using CSS classes instead of Tailwind arbitrary [animation-delay:...] because
+   Tailwind arbitrary values don't reliably override .typing-dot's animation declaration.
+   Do NOT replace with inline styles or Tailwind arbitrary values - see REALTIME-MESSAGING-GUIDE.md */
+.typing-dot-delay-0 {
+  animation-delay: 0ms;
+}
+.typing-dot-delay-1 {
+  animation-delay: 200ms;
+}
+.typing-dot-delay-2 {
+  animation-delay: 400ms;
+}
+
+/* Brand theme overrides - edit app/brand-variables.css to change brand colors */
+@import "./brand-variables.css";

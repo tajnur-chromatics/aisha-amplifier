@@ -1,0 +1,81 @@
+name: Code Quality Check
+
+on:
+  pull_request:
+    branches: [main, develop]
+    types: [opened, reopened]
+  workflow_dispatch:
+
+jobs:
+  lint-and-typecheck:
+    name: Lint, Format & Typecheck
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Get changed files
+        id: changed
+        run: |
+          MERGE_BASE=$(git merge-base ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }})
+
+          CHANGED=$(git diff --name-only --diff-filter=ACMR "$MERGE_BASE" ${{ github.event.pull_request.head.sha }})
+          BIOME_FILES=$(echo "$CHANGED" | grep -E '\.(js|jsx|ts|tsx|json|md|css)$' | xargs)
+          JS_FILES=$(echo "$CHANGED" | grep -E '\.(js|jsx|ts|tsx)$' | xargs)
+
+          echo "biome_files=$BIOME_FILES" >> "$GITHUB_OUTPUT"
+          echo "js_files=$JS_FILES" >> "$GITHUB_OUTPUT"
+
+      - name: Check formatting (Biome)
+        if: steps.changed.outputs.biome_files != ''
+        env:
+          BIOME_FILES: ${{ steps.changed.outputs.biome_files }}
+        run: |
+          read -ra files <<< "$BIOME_FILES"
+          pnpm biome check --no-errors-on-unmatched "${files[@]}"
+
+      - name: Lint (ESLint)
+        if: steps.changed.outputs.js_files != ''
+        env:
+          JS_FILES: ${{ steps.changed.outputs.js_files }}
+        run: |
+          read -ra files <<< "$JS_FILES"
+          pnpm eslint --max-warnings=0 "${files[@]}"
+
+      - name: Typecheck (TypeScript)
+        if: steps.changed.outputs.js_files != ''
+        env:
+          JS_FILES: ${{ steps.changed.outputs.js_files }}
+        run: |
+          ERRORS=$(pnpm tsc --noEmit 2>&1 || true)
+          if [ -z "$ERRORS" ]; then
+            echo "No type errors found."
+            exit 0
+          fi
+
+          # Only fail if type errors are in changed files
+          CHANGED_PATTERN=$(echo "$JS_FILES" | tr ' ' '|')
+          RELEVANT=$(echo "$ERRORS" | grep -E "^($CHANGED_PATTERN)" || true)
+
+          if [ -n "$RELEVANT" ]; then
+            echo "Type errors found in changed files:"
+            echo "$RELEVANT"
+            exit 1
+          fi
+
+          echo "Type errors exist in other files but not in changed files. Skipping."

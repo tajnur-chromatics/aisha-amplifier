@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+
+echo "Running pre-commit checks..."
+
+if command -v pnpm >/dev/null 2>&1; then
+  pnpm run format-pre-commit || { echo "Pre-commit checks failed. Fix the errors above, then commit again."; exit 1; }
+else
+  npx lint-staged || { echo "Pre-commit checks failed. Fix the errors above, then commit again."; exit 1; }
+fi

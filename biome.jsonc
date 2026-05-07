@@ -1,0 +1,51 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.4.4/schema.json",
+  "files": {
+    // Only source directories are included. Root-level config files
+    // (next.config.ts, vitest.config.ts, etc.) are excluded intentionally
+    // — they are rarely changed, not part of application code, and often
+    // use patterns that conflict with Biome's formatting rules.
+    "includes": [
+      "app/**",
+      "features/**",
+      "components/**",
+      "hooks/**",
+      "context/**",
+      "services/**",
+      "types/**",
+      "constants/**",
+      "lib/**"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 120
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "semicolons": "always",
+      "trailingCommas": "all",
+      "arrowParentheses": "always"
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "linter": {
+    "enabled": false
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": {
+          "level": "on"
+        }
+      }
+    }
+  }
+}
